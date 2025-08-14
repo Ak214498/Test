@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEEBIRDEARN - Dashboard</title>
+<style>
+body { font-family: Arial, sans-serif; margin:0; background:#f4f6f8; }
+header { background:#1abc9c; padding:15px; text-align:center; color:#fff; font-size:20px; }
+nav { display:flex; justify-content:space-around; background:#16a085; padding:10px; }
+nav a { color:#fff; text-decoration:none; font-weight:bold; }
+.container { padding:20px; }
+.card { background:#fff; padding:15px; border-radius:8px; margin-bottom:15px; box-shadow:0 2px 5px rgba(0,0,0,0.1); }
+button { background:#1abc9c; color:#fff; border:none; padding:10px 15px; border-radius:5px; cursor:pointer; }
+button:hover { background:#16a085; }
+input, select { width:100%; padding:8px; margin:5px 0; border:1px solid #ccc; border-radius:5px; }
+</style>
+</head>
+<body>
+<header>SEEBIRDEARN Dashboard</header>
+<nav>
+<a href="#home">Home</a>
+<a href="#ads">Ads Task</a>
+<a href="#tg">TG Tasks</a>
+<a href="#refer">Refer</a>
+<a href="#withdraw">Withdraw</a>
+<a href="#profile">Profile</a>
+</nav>
+<div class="container">
+<div id="home" class="card">
+<h3>Balance: <span id="balance">0</span> BANANAS31</h3>
+<button onclick="dailyCheckin()">Daily Check-in (+1 BANANAS31)</button>
+</div>
+<div id="ads" class="card">
+<h3>Ads Task (Daily Limit: 100 clicks)</h3>
+<p>Clicks left today: <span id="clicksLeft">100</span></p>
+<button id="adButton">Open Ad</button>
+</div>
+<div id="tg" class="card">
+<h3>Telegram Join Tasks</h3>
+<p><a href="https://t.me/seebirdearn" target="_blank">Join TG Channel 1</a> (+1 BANANAS31)</p>
+<p><a href="https://t.me/seebirdearnbg" target="_blank">Join TG Channel 2</a> (+1 BANANAS31)</p>
+</div>
+<div id="refer" class="card">
+<h3>Refer & Earn (20% Bonus)</h3>
+<input type="text" value="https://seebirdearn.com/ref123" readonly>
+<button onclick="copyReferral()">Copy Referral Link</button>
+</div>
+<div id="withdraw" class="card">
+<h3>Withdraw Funds</h3>
+<input type="number" id="withdrawAmount" placeholder="Enter amount (min 100)" min="100">
+<input type="text" placeholder="Enter wallet/account address">
+<select>
+<option>Binance</option>
+<option>PayPal</option>
+</select>
+<button>Submit Withdraw</button>
+</div>
+<div id="profile" class="card">
+<h3>User Statistics</h3>
+<p>Total Earnings: 0 BANANAS31</p>
+<p>Tasks Completed: 0</p>
+<p>Streak Days: 0</p>
+<p>Referrals: 0</p>
+</div>
+</div>
+<script>
+let balance = 0;
+let clicksToday = 0;
+const maxClicks = 100;
+const adLinks = [
+  'https://otieu.com/4/9598923',
+  'https://otieu.com/4/9709068',
+  'https://otieu.com/4/9709073',
+  'https://otieu.com/4/9709075'
+];
+
+function dailyCheckin(){
+  balance +=1;
+  document.getElementById('balance').innerText = balance;
+  alert('Daily check-in successful! +1 BANANAS31');
+}
+
+function copyReferral(){
+  const refInput = document.querySelector('#refer input');
+  refInput.select();
+  document.execCommand('copy');
+  alert('Referral link copied!');
+}
+
+function openAd(){
+  if(clicksToday >= maxClicks){
+    alert('Daily click limit reached!');
+    return;
+  }
+  const link = adLinks[clicksToday % adLinks.length];
+  window.open(link, '_blank');
+  balance +=1;
+  clicksToday +=1;
+  document.getElementById('balance').innerText = balance;
+  document.getElementById('clicksLeft').innerText = maxClicks - clicksToday;
+}
+
+document.getElementById('adButton').addEventListener('click', openAd);
+document.getElementById('clicksLeft').innerText = maxClicks;
+</script>
+</body>
+</html>
